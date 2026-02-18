@@ -1,0 +1,155 @@
+{
+  "name": "auth-system",
+  "version": "1.0.0",
+  "description": "Sistema completo de autenticação, autorização e gerenciamento de usuários para OpenClaw",
+  "author": "lia-astc",
+  "license": "MIT",
+  "tags": ["auth", "authentication", "authorization", "users", "roles", "permissions", "security", "admin-panel"],
+  "keywords": [
+    "autenticação",
+    "autorização", 
+    "usuários",
+    "cargos",
+    "permissões",
+    "segurança",
+    "painel admin",
+    "pairing",
+    "audit logs"
+  ],
+  "homepage": "https://github.com/ASTC-AAO/auth-system",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ASTC-AAO/auth-system.git"
+  },
+  "engines": {
+    "openclaw": ">=1.0.0"
+  },
+  "dependencies": {
+    "system": ["sqlite3", "jq", "openssl"]
+  },
+  "scripts": {
+    "init": "./init.sh",
+    "auth": "./scripts/auth.sh",
+    "permissions": "./scripts/permissions.sh",
+    "roles": "./scripts/roles.sh",
+    "pairing": "./scripts/pairing.sh",
+    "audit": "./scripts/audit.sh",
+    "gatekeeper": "./scripts/gatekeeper.sh"
+  },
+  "ui": {
+    "path": "ui",
+    "port": 3456,
+    "build": "npm run build",
+    "dev": "npm run dev"
+  },
+  "features": [
+    {
+      "name": "Identity Management",
+      "description": "Gerenciamento de identidades humanas e agentes AI"
+    },
+    {
+      "name": "Role-Based Access Control",
+      "description": "Sistema de cargos hierárquicos com níveis de acesso"
+    },
+    {
+      "name": "Permissions System",
+      "description": "Permissões granulares por cargo com verificação de hierarquia"
+    },
+    {
+      "name": "Tool Gatekeeping",
+      "description": "Controle de quais tools/features cada cargo pode usar"
+    },
+    {
+      "name": "Agent Behavior",
+      "description": "Tom e comportamento do agent adaptado por cargo"
+    },
+    {
+      "name": "Workspace Management",
+      "description": "Workspaces individuais para agents com compartilhamento"
+    },
+    {
+      "name": "Device Pairing",
+      "description": "Pareamento de múltiplos canais/dispositivos com códigos de verificação"
+    },
+    {
+      "name": "Audit Logging",
+      "description": "Logs imutáveis de todas as ações do sistema"
+    },
+    {
+      "name": "Rate Limiting",
+      "description": "Controle de taxa de mensagens por cargo"
+    },
+    {
+      "name": "Admin Panel",
+      "description": "Interface moderna para gerenciamento completo"
+    }
+  ],
+  "hierarchy": {
+    "owner": {
+      "level": 100,
+      "type": "human",
+      "description": "Acesso total, imune a modificações"
+    },
+    "admin": {
+      "level": 50,
+      "type": "human",
+      "description": "Gerenciamento de usuários e cargos, não pode afetar outros admins"
+    },
+    "agent-lead": {
+      "level": 60,
+      "type": "agent",
+      "description": "Agente coordenador do time (ex: Jarvis)"
+    },
+    "agent-specialist": {
+      "level": 40,
+      "type": "agent",
+      "description": "Agente especialista (ex: Shuri, Loki, Wanda)"
+    },
+    "agent-worker": {
+      "level": 20,
+      "type": "agent",
+      "description": "Agente executor (ex: Friday)"
+    },
+    "moderator": {
+      "level": 25,
+      "type": "human",
+      "description": "Moderação de grupos e conteúdo"
+    },
+    "member": {
+      "level": 10,
+      "type": "human",
+      "description": "Usuário registrado com acesso básico"
+    },
+    "agent-intern": {
+      "level": 10,
+      "type": "agent",
+      "description": "Agente em treinamento, requer aprovação"
+    },
+    "guest": {
+      "level": 0,
+      "type": "human",
+      "description": "Usuário não registrado com acesso limitado"
+    }
+  },
+  "security": {
+    "protections": [
+      "Hierarquia respeitada em todas as operações",
+      "Owner imune a modificações por qualquer usuário",
+      "Admins não podem afetar outros Admins",
+      "Códigos de pareamento expiram automaticamente",
+      "Rate limiting por usuário e cargo",
+      "Logs de auditoria imutáveis",
+      "Sanitização de inputs contra SQL injection",
+      "Tool gatekeeping por cargo",
+      "Workspace isolation entre agents",
+      "Path traversal protection"
+    ],
+    "warnings": [
+      "Requer SQLite3 instalado",
+      "Configurar OWNER_ID antes de usar em produção",
+      "Credenciais devem ser armazenadas em vault externo",
+      "Workspaces de agents devem ser criados com gatekeeper",
+      "Revisar workspace_rules.json ao adicionar novos agents"
+    ]
+  }
+}

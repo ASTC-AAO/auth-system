@@ -1,0 +1,75 @@
+{
+  "owner": {
+    "id": null,
+    "name": "Owner",
+    "level": 100,
+    "description": "Proprietário do sistema com acesso total"
+  },
+  "admin": {
+    "name": "Admin",
+    "level": 50,
+    "description": "Administrador com poderes de gestão"
+  },
+  "default_roles": {
+    "moderator": {
+      "name": "Moderator",
+      "level": 25,
+      "permissions": ["chat", "kick", "mute", "view_logs"]
+    },
+    "member": {
+      "name": "Member",
+      "level": 10,
+      "permissions": ["chat", "create_task"]
+    },
+    "guest": {
+      "name": "Guest",
+      "level": 0,
+      "permissions": ["chat_limited"],
+      "behavior_prompt": "Você é um assistente para usuários não registrados. Seja útil mas limitado. Sugira que se registrem para acesso completo."
+    }
+  },
+  "permissions": {
+    "owner_only": [
+      "manage_admins",
+      "delete_users",
+      "system_config",
+      "view_audit_logs"
+    ],
+    "admin_only": [
+      "manage_roles",
+      "manage_users",
+      "pair_devices",
+      "view_users"
+    ],
+    "general": [
+      "chat",
+      "chat_limited",
+      "create_task",
+      "view_tasks",
+      "kick",
+      "mute",
+      "view_logs",
+      "api_access"
+    ]
+  },
+  "registration": {
+    "require_approval": true,
+    "fields": [
+      {"name": "name", "type": "text", "required": true, "label": "Nome"},
+      {"name": "email", "type": "email", "required": false, "label": "Email"},
+      {"name": "reason", "type": "textarea", "required": true, "label": "Por que deseja se registrar?"}
+    ]
+  },
+  "pairing": {
+    "code_length": 6,
+    "expiration_minutes": 15,
+    "max_attempts": 3
+  },
+  "rate_limits": {
+    "guest": {"messages_per_minute": 3, "messages_per_hour": 20},
+    "member": {"messages_per_minute": 10, "messages_per_hour": 100},
+    "moderator": {"messages_per_minute": 20, "messages_per_hour": 500},
+    "admin": {"messages_per_minute": 60, "messages_per_hour": -1},
+    "owner": {"messages_per_minute": -1, "messages_per_hour": -1}
+  }
+}

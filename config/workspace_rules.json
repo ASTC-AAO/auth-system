@@ -1,0 +1,105 @@
+{
+  "workspace_root": "/workspace",
+  "roles": {
+    "owner": {
+      "read": [
+        "*"
+      ],
+      "write": [
+        "*"
+      ],
+      "exec": [
+        "*"
+      ],
+      "forbidden": []
+    },
+    "admin": {
+      "read": [
+        "/workspace",
+        "/logs",
+        "/config/non-sensitive"
+      ],
+      "write": [
+        "/workspace",
+        "/logs"
+      ],
+      "exec": [],
+      "forbidden": [
+        "/config/gateway",
+        "/data/users.db"
+      ]
+    },
+    "guest": {
+      "read": [
+        "/workspace/public"
+      ],
+      "write": [],
+      "exec": [],
+      "forbidden": [
+        "/workspace/agents",
+        "/workspace/team",
+        "/config",
+        "/data"
+      ]
+    },
+    "agent-qa": {
+      "read": [
+        "/workspace/team",
+        "/workspace/agents/@self"
+      ],
+      "write": [
+        "/workspace/agents/@self"
+      ],
+      "exec": [],
+      "forbidden": [
+        "/config",
+        "/data"
+      ]
+    },
+    "valid-role": {
+      "read": [],
+      "write": [],
+      "exec": [],
+      "forbidden": [
+        "/config",
+        "/data"
+      ]
+    },
+    "xss-test": {
+      "read": [],
+      "write": [],
+      "exec": [],
+      "forbidden": [
+        "/config",
+        "/data"
+      ]
+    },
+    "unicode-test": {
+      "read": [],
+      "write": [],
+      "exec": [],
+      "forbidden": [
+        "/config",
+        "/data"
+      ]
+    }
+  },
+  "sharing": {
+    "rules": [],
+    "_comment": "Regras de compartilhamento entre agents são adicionadas dinamicamente"
+  },
+  "templates": {
+    "new_agent": {
+      "directories": [
+        "memory",
+        "output",
+        "drafts"
+      ],
+      "files": [
+        "SOUL.md",
+        "memory/WORKING.md"
+      ]
+    }
+  },
+  "_comment": "Roles customizadas são adicionadas automaticamente quando criadas via role_create()"
+}

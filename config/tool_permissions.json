@@ -1,0 +1,211 @@
+{
+  "tools": {
+    "exec": {
+      "description": "Executar comandos shell",
+      "risk_level": "critical",
+      "allowed_for": [
+        "owner"
+      ]
+    },
+    "read": {
+      "description": "Ler arquivos",
+      "risk_level": "medium",
+      "allowed_for": [
+        "admin",
+        "agent-qa",
+        "owner"
+      ],
+      "path_restrictions": {
+        "admin": [
+          "/workspace",
+          "/logs",
+          "/config/non-sensitive"
+        ]
+      }
+    },
+    "write": {
+      "description": "Escrever/modificar arquivos",
+      "risk_level": "high",
+      "allowed_for": [
+        "owner",
+        "admin"
+      ],
+      "path_restrictions": {
+        "admin": [
+          "/workspace",
+          "/logs"
+        ]
+      }
+    },
+    "browser": {
+      "description": "Navegar na web e capturar screenshots",
+      "risk_level": "medium",
+      "allowed_for": [
+        "admin",
+        "agent-qa",
+        "owner",
+        "test-role"
+      ]
+    },
+    "web_fetch": {
+      "description": "Buscar conteúdo de URLs",
+      "risk_level": "low",
+      "allowed_for": [
+        "admin",
+        "agent-qa",
+        "guest",
+        "owner"
+      ]
+    },
+    "message": {
+      "description": "Enviar mensagens para canais",
+      "risk_level": "medium",
+      "allowed_for": [
+        "owner",
+        "admin"
+      ]
+    },
+    "nodes": {
+      "description": "Controlar nodes pareados",
+      "risk_level": "high",
+      "allowed_for": [
+        "owner"
+      ]
+    },
+    "canvas": {
+      "description": "Controlar canvases",
+      "risk_level": "medium",
+      "allowed_for": [
+        "owner",
+        "admin"
+      ]
+    },
+    "cron": {
+      "description": "Gerenciar tarefas agendadas",
+      "risk_level": "high",
+      "allowed_for": [
+        "owner"
+      ]
+    },
+    "gateway": {
+      "description": "Controlar o gateway OpenClaw",
+      "risk_level": "critical",
+      "allowed_for": [
+        "owner"
+      ]
+    },
+    "sessions_spawn": {
+      "description": "Criar sub-agentes isolados",
+      "risk_level": "high",
+      "allowed_for": [
+        "owner",
+        "admin"
+      ]
+    },
+    "memory_search": {
+      "description": "Buscar memórias salvas",
+      "risk_level": "low",
+      "allowed_for": [
+        "owner",
+        "admin",
+        "guest"
+      ]
+    },
+    "tts": {
+      "description": "Converter texto em fala",
+      "risk_level": "low",
+      "allowed_for": [
+        "owner",
+        "admin",
+        "guest"
+      ]
+    },
+    "process": {
+      "description": "Gerenciar processos em execução",
+      "risk_level": "medium",
+      "allowed_for": [
+        "owner",
+        "admin"
+      ]
+    }
+  },
+  "features": {
+    "file_operations": {
+      "description": "Operações de arquivo completas",
+      "allowed_for": [
+        "owner",
+        "admin"
+      ]
+    },
+    "system_commands": {
+      "description": "Comandos de sistema",
+      "allowed_for": [
+        "owner"
+      ]
+    },
+    "web_access": {
+      "description": "Acesso à internet",
+      "allowed_for": [
+        "owner",
+        "admin"
+      ]
+    },
+    "api_access": {
+      "description": "Fazer chamadas de API externas",
+      "allowed_for": [
+        "owner",
+        "admin"
+      ]
+    },
+    "user_management": {
+      "description": "Gerenciar usuários",
+      "allowed_for": [
+        "owner",
+        "admin"
+      ]
+    },
+    "role_management": {
+      "description": "Gerenciar cargos e permissões",
+      "allowed_for": [
+        "owner",
+        "admin"
+      ]
+    },
+    "system_config": {
+      "description": "Configurações do sistema",
+      "allowed_for": [
+        "owner"
+      ]
+    },
+    "create_content": {
+      "description": "Criar conteúdo (textos, imagens, etc)",
+      "allowed_for": [
+        "owner",
+        "admin",
+        "guest"
+      ]
+    },
+    "chat_basic": {
+      "description": "Conversação básica",
+      "allowed_for": [
+        "owner",
+        "admin",
+        "guest"
+      ]
+    }
+  },
+  "dangerous_actions": {
+    "require_confirmation": [
+      "delete_files",
+      "execute_shell",
+      "modify_config",
+      "delete_users"
+    ],
+    "blocked_for_non_owner": [
+      "factory_reset",
+      "export_all_data",
+      "change_owner"
+    ]
+  },
+  "_comment": "Roles customizadas devem ser adicionadas manualmente em allowed_for por segurança"
+}
